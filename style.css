@@ -607,6 +607,21 @@ body.light .hero-content {
 }
 
 
+body.light .hero-logo {
+    color: #121212;
+}
+
+
+body.light .hero-description {
+    color: #666;
+}
+
+
+body.light .hero-button {
+    color: var(--zy-dark);
+}
+
+
 body.light .calculator,
 body.light .about-card,
 body.light .details,
@@ -643,9 +658,19 @@ body.light .buttons .special {
 }
 
 
+body.light .buttons .special:hover {
+    background: #d8d8dd;
+}
+
+
 body.light .buttons .operator {
     background: var(--zy-accent);
     color: var(--zy-dark);
+}
+
+
+body.light .buttons .operator:hover {
+    background: var(--zy-accent-hover);
 }
 
 
@@ -655,8 +680,14 @@ body.light .buttons .equal {
 }
 
 
+body.light .buttons .equal:hover {
+    background: #333333;
+}
+
+
 body.light .footer {
     border-color: #e0e0e0;
+    color: #666;
 }
 
 
@@ -668,12 +699,27 @@ body.light select {
 }
 
 
+body.light .details {
+    border-color: #eaeaea;
+}
+
+
+body.light details {
+    border-color: #eaeaea;
+}
+
+
 body.light .details-content {
     color: #666;
 }
 
 
-/* ТЁМНАЯ ТЕМА — основная, как на сайте ЗЯ */
+body.light .description {
+    color: #666;
+}
+
+
+/* ТЁМНАЯ ТЕМА (класс dark — для переключения селектом) */
 
 body.dark {
     background: #0d0d0d;
@@ -693,11 +739,23 @@ body.dark nav a {
 }
 
 
+body.dark .hero {
+    background:
+        linear-gradient(
+            rgba(13, 13, 13, 0.6),
+            rgba(13, 13, 13, 0.8)
+        ),
+        #1c1c1e;
+}
+
+
 body.dark .calculator,
 body.dark .about-card,
 body.dark .details,
 body.dark .select-block {
     background: #1a1a1c;
+
+    border-color: #26262a;
 }
 
 
@@ -725,14 +783,30 @@ body.dark .buttons button {
 }
 
 
+body.dark .buttons button:hover {
+    background: #3a3a3d;
+}
+
+
 body.dark .buttons .special {
     background: #3a3a3d;
     color: white;
 }
 
 
+body.dark .buttons .special:hover {
+    background: #4a4a4d;
+}
+
+
 body.dark .buttons .equal {
     background: #ffffff;
+    color: #121212;
+}
+
+
+body.dark .buttons .equal:hover {
+    background: #dddddd;
 }
 
 
@@ -743,6 +817,11 @@ body.dark .details {
 
 body.dark details {
     border-color: #26262a;
+}
+
+
+body.dark .details-content {
+    color: #9a9a9a;
 }
 
 
@@ -772,14 +851,15 @@ body.dark details {
 }
 
 
-body.dark .buttons .fn {
-    background: transparent;
-}
-
-
 body.light .buttons .fn {
     border-color: var(--zy-accent-hover);
     color: var(--zy-accent-hover);
+}
+
+
+body.light .buttons .fn:hover {
+    background: var(--zy-accent);
+    color: var(--zy-dark);
 }
 
 
@@ -926,5 +1006,4 @@ body.light .theme-toggle {
     }
 
 }
-
 
