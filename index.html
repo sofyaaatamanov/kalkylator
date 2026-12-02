@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="theme-lime">
 
   <div class="page">
 
@@ -26,5 +26,86 @@
       <button id="theme-toggle" class="theme-toggle-btn" title="Сменить тему (тёмная/светлая)">🌙</button>
     </div>
 
-    <!-- Калькулятор
+    <!-- Калькулятор -->
+    <div class="calculator">
+
+      <!-- Экран -->
+      <div id="result" class="result">0</div>
+
+      <!-- Кнопки -->
+      <div class="buttons">
+        <!-- Дополнительные функции: корень, квадрат, обратное число, модуль -->
+        <button id="btn_op_sqrt" class="my-btn fn">√x</button>
+        <button id="btn_op_sqr" class="my-btn fn">x²</button>
+        <button id="btn_op_inv" class="my-btn fn">1/x</button>
+        <button id="btn_op_abs" class="my-btn fn">|x|</button>
+
+        <button id="btn_op_clear" class="my-btn secondary">C</button>
+        <button id="btn_op_sign" class="my-btn secondary">+/-</button>
+        <button id="btn_op_percent" class="my-btn secondary">%</button>
+        <button id="btn_op_div" class="my-btn primary">/</button>
+
+        <button id="btn_digit_7" class="my-btn">7</button>
+        <button id="btn_digit_8" class="my-btn">8</button>
+        <button id="btn_digit_9" class="my-btn">9</button>
+        <button id="btn_op_mult" class="my-btn primary">x</button>
+
+        <button id="btn_digit_4" class="my-btn">4</button>
+        <button id="btn_digit_5" class="my-btn">5</button>
+        <button id="btn_digit_6" class="my-btn">6</button>
+        <button id="btn_op_minus" class="my-btn primary">-</button>
+
+        <button id="btn_digit_1" class="my-btn">1</button>
+        <button id="btn_digit_2" class="my-btn">2</button>
+        <button id="btn_digit_3" class="my-btn">3</button>
+        <button id="btn_op_plus" class="my-btn primary">+</button>
+
+        <button id="btn_digit_0" class="my-btn zero">0</button>
+        <button id="btn_digit_dot" class="my-btn">.</button>
+        <button id="btn_op_equal" class="my-btn primary">=</button>
+      </div>
+
+      <!-- Ссылка на GitHub -->
+      <a class="github-btn" href="https://github.com/sofyaaatamanov/kalkylator" target="_blank" rel="noopener noreferrer">
+        ⭐ Репозиторий на GitHub
+      </a>
+
+    </div>
+
+    <!-- Своя формула -->
+    <div class="formula">
+      <div class="formula-title">
+        Своя формула: f(a, b) = (√(a² + b²) + |a − b|) / (1 + |a·b|)
+      </div>
+      <div class="formula-inputs">
+        <input type="number" id="formula-a" class="formula-input" value="3" step="any" placeholder="a">
+        <input type="number" id="formula-b" class="formula-input" value="4" step="any" placeholder="b">
+        <button id="formula-calc" class="formula-btn">Посчитать</button>
+      </div>
+      <div id="formula-result" class="formula-result">f(3, 4) = 3.5</div>
+    </div>
+
+    <!-- Цель работы -->
+    <p class="lab-goal">
+      <b>Цель работы:</b> <mark>знакомство</mark> с инструментами построения пользовательских интерфейсов
+      web-сайтов — <mark>HTML</mark> и <mark>CSS</mark> — на примере верстки и стилизации калькулятора
+      в стилистике магазина <mark>«Золотое Яблоко»</mark>.
+    </p>
+
+    <!-- Сворачивающиеся подробности -->
+    <details class="author-details">
+      <summary>Автор</summary>
+      <p>ФИО: Атаманова Софья Витальевна</p>
+      <p>Группа: ИБМ3-54Б</p>
+    </details>
+
+    <!-- Подпись -->
+    <footer class="footer">ЛР выполнена Атамановой Софьей Витальевной, гр. ИБМ3-54Б</footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
 
