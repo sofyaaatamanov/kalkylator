@@ -1,219 +1,485 @@
-// ЛР 1. Calculator — логика калькулятора, темы и своя формула
-// Атаманова Софья Витальевна, гр. ИБМ3-54Б
+const result = document.getElementById("result");
 
-const resultEl = document.getElementById('result');
+let currentNumber = "0";
+let firstNumber = null;
+let operation = null;
+let shouldResetScreen = false;
 
-let current = '0';
-let previous = null;
-let operator = null;
-let resetOnNextDigit = false;
 
 // ===== Форматирование чисел =====
 // Округление до 10 значащих цифр; очень большое или очень малое число — 0.
 const MAX_VALUE = 1e15;
 const MIN_VALUE = 1e-12;
 
+
 function formatNumber(x) {
-  if (typeof x !== 'number' || Number.isNaN(x)) return 'Error';
-  if (!Number.isFinite(x)) return 'Error';
-  if (Math.abs(x) > MAX_VALUE) return '0';
-  if (Math.abs(x) > 0 && Math.abs(x) < MIN_VALUE) return '0';
-  if (x === 0) return '0';
-  let s = String(parseFloat(x.toPrecision(10)));
-  if (s.includes('e')) {
-    const sign = x < 0 ? '-' : '';
-    const fixed = Math.abs(x).toFixed(10);
-    s = sign + String(parseFloat(fixed));
-  }
-  return s;
+
+    if (typeof x !== "number" || Number.isNaN(x)) return "Error";
+    if (!Number.isFinite(x)) return "Error";
+    if (Math.abs(x) > MAX_VALUE) return "0";
+    if (Math.abs(x) > 0 && Math.abs(x) < MIN_VALUE) return "0";
+    if (x === 0) return "0";
+
+    let s = String(Number(x.toPrecision(10)));
+
+    if (s.includes("e")) {
+        const sign = x < 0 ? "-" : "";
+        s = sign + String(Number(Math.abs(x).toFixed(10)));
+    }
+
+    return s;
 }
 
-function setError() {
-  current = 'Error';
-  previous = null;
-  operator = null;
-  resetOnNextDigit = true;
-  updateDisplay();
+
+// Вывод числа на экран
+function updateScreen() {
+    result.textContent = currentNumber;
+    result.classList.toggle("error", currentNumber === "Error");
 }
 
-function updateDisplay() {
-  resultEl.textContent = current;
-  resultEl.classList.toggle('error', current === 'Error');
+
+// Показ ошибки
+function showError() {
+    currentNumber = "Error";
+    firstNumber = null;
+    operation = null;
+    shouldResetScreen = true;
+
+    updateScreen();
 }
 
-// ===== Ввод =====
+
+// Ввод цифры
 function inputDigit(digit) {
-  if (current === 'Error' || current === '0' || resetOnNextDigit) {
-    current = digit;
-    resetOnNextDigit = false;
-  } else {
-    current += digit;
-  }
-  updateDisplay();
+
+    if (currentNumber === "Error" || currentNumber === "0" || shouldResetScreen) {
+        currentNumber = digit;
+        shouldResetScreen = false;
+    } else {
+        currentNumber += digit;
+    }
+
+    updateScreen();
 }
 
+
+// Ввод точки
 function inputDot() {
-  if (current === 'Error') return;
-  if (resetOnNextDigit) {
-    current = '0';
-    resetOnNextDigit = false;
-  }
-  if (!current.includes('.')) {
-    current += '.';
-  }
-  updateDisplay();
+
+    if (currentNumber === "Error") return;
+
+    if (shouldResetScreen) {
+        currentNumber = "0";
+        shouldResetScreen = false;
+    }
+
+    if (!currentNumber.includes(".")) {
+        currentNumber += ".";
+    }
+
+    updateScreen();
 }
 
-// ===== Операции =====
-function clearAll() {
-  current = '0';
-  previous = null;
-  operator = null;
-  resetOnNextDigit = false;
-  updateDisplay();
+
+// Выбор операции
+function chooseOperation(selectedOperation) {
+
+    if (currentNumber === "Error") return;
+
+    if (firstNumber !== null && operation !== null) {
+        calculate();
+
+        if (currentNumber === "Error") return;
+    }
+
+    firstNumber = Number(currentNumber);
+
+    operation = selectedOperation;
+
+    shouldResetScreen = true;
 }
 
-function toggleSign() {
-  if (current === 'Error') return;
-  current = current.startsWith('-') ? current.slice(1) : '-' + current;
-  updateDisplay();
+
+// Выполнение вычисления
+function calculate() {
+
+    if (firstNumber === null || operation === null) {
+        return;
+    }
+
+    const secondNumber = Number(currentNumber);
+
+    let answer;
+
+
+    switch (operation) {
+
+        case "+":
+            answer = firstNumber + secondNumber;
+            break;
+
+        case "-":
+            answer = firstNumber - secondNumber;
+            break;
+
+        case "*":
+            answer = firstNumber * secondNumber;
+            break;
+
+        case "/":
+
+            if (secondNumber === 0) {
+                showError();
+                return;
+            }
+
+            answer = firstNumber / secondNumber;
+            break;
+    }
+
+
+    // Любая математическая ошибка (NaN, бесконечность) — Error
+    if (Number.isNaN(answer) || !Number.isFinite(answer)) {
+        showError();
+        return;
+    }
+
+    currentNumber = formatNumber(answer);
+
+    if (currentNumber === "Error") {
+        showError();
+        return;
+    }
+
+    firstNumber = null;
+    operation = null;
+
+    shouldResetScreen = true;
+
+    updateScreen();
 }
 
-function toPercent() {
-  const x = parseFloat(current);
-  if (Number.isNaN(x)) return setError();
-  current = formatNumber(x / 100);
-  if (current === 'Error') return setError();
-  resetOnNextDigit = true;
-  updateDisplay();
-}
 
-// Унарные функции: sqrt, sqr, inv, abs
+// Унарные операции: корень, квадрат, обратное число, модуль
 function applyUnary(fn) {
-  const x = parseFloat(current);
-  if (Number.isNaN(x)) return setError();
-  const result = fn(x);
-  if (Number.isNaN(result) || !Number.isFinite(result)) return setError();
-  current = formatNumber(result);
-  if (current === 'Error') return setError();
-  resetOnNextDigit = true;
-  updateDisplay();
+
+    const x = Number(currentNumber);
+
+    if (Number.isNaN(x)) {
+        showError();
+        return;
+    }
+
+    const answer = fn(x);
+
+    if (Number.isNaN(answer) || !Number.isFinite(answer)) {
+        showError();
+        return;
+    }
+
+    currentNumber = formatNumber(answer);
+
+    if (currentNumber === "Error") {
+        showError();
+        return;
+    }
+
+    shouldResetScreen = true;
+
+    updateScreen();
 }
 
-function compute(a, b, op) {
-  switch (op) {
-    case '+': return a + b;
-    case '-': return a - b;
-    case 'x': return a * b;
-    case '/':
-      if (b === 0) return NaN;
-      return a / b;
-    default: return b;
-  }
-}
 
-function chooseOperator(op) {
-  if (current === 'Error') return;
-  if (operator && !resetOnNextDigit) {
-    equals();
-    if (current === 'Error') return;
-  }
-  previous = current;
-  operator = op;
-  resetOnNextDigit = true;
-}
+// Очистка
+document
+    .getElementById("btn_op_clear")
+    .addEventListener("click", function () {
 
-function equals() {
-  if (operator === null || previous === null) return;
-  const a = parseFloat(previous);
-  const b = parseFloat(current);
-  const result = compute(a, b, operator);
-  if (Number.isNaN(result) || !Number.isFinite(result)) return setError();
-  current = formatNumber(result);
-  if (current === 'Error') return setError();
-  operator = null;
-  previous = null;
-  resetOnNextDigit = true;
-  updateDisplay();
-}
+        currentNumber = "0";
+        firstNumber = null;
+        operation = null;
+        shouldResetScreen = false;
 
-// ===== Привязка кнопок =====
-document.querySelectorAll('[id^="btn_digit_"]').forEach((btn) => {
-  if (btn.id === 'btn_digit_dot') {
-    btn.addEventListener('click', inputDot);
-  } else {
-    const digit = btn.id.replace('btn_digit_', '');
-    btn.addEventListener('click', () => inputDigit(digit));
-  }
-});
+        updateScreen();
+    });
 
-document.getElementById('btn_op_clear').addEventListener('click', clearAll);
-document.getElementById('btn_op_sign').addEventListener('click', toggleSign);
-document.getElementById('btn_op_percent').addEventListener('click', toPercent);
 
-// Дополнительные функции
-document.getElementById('btn_op_sqrt').addEventListener('click', () => {
-  if (parseFloat(current) < 0) return setError();
-  applyUnary(Math.sqrt);
-});
-document.getElementById('btn_op_sqr').addEventListener('click', () => applyUnary((x) => x * x));
-document.getElementById('btn_op_inv').addEventListener('click', () => {
-  if (parseFloat(current) === 0) return setError();
-  applyUnary((x) => 1 / x);
-});
-document.getElementById('btn_op_abs').addEventListener('click', () => applyUnary(Math.abs));
+// Плюс / минус
+document
+    .getElementById("btn_op_sign")
+    .addEventListener("click", function () {
 
-document.getElementById('btn_op_plus').addEventListener('click', () => chooseOperator('+'));
-document.getElementById('btn_op_minus').addEventListener('click', () => chooseOperator('-'));
-document.getElementById('btn_op_mult').addEventListener('click', () => chooseOperator('x'));
-document.getElementById('btn_op_div').addEventListener('click', () => chooseOperator('/'));
-document.getElementById('btn_op_equal').addEventListener('click', equals);
+        if (currentNumber !== "0" && currentNumber !== "Error") {
+            currentNumber = String(
+                Number(currentNumber) * -1
+            );
+        }
+
+        updateScreen();
+    });
+
+
+// Проценты
+document
+    .getElementById("btn_op_percent")
+    .addEventListener("click", function () {
+
+        if (currentNumber === "Error") return;
+
+        currentNumber = formatNumber(Number(currentNumber) / 100);
+
+        if (currentNumber === "Error") {
+            showError();
+            return;
+        }
+
+        shouldResetScreen = true;
+
+        updateScreen();
+    });
+
+
+// Корень из числа
+document
+    .getElementById("btn_op_sqrt")
+    .addEventListener("click", function () {
+
+        if (Number(currentNumber) < 0) {
+            showError(); // корень из отрицательного числа
+            return;
+        }
+
+        applyUnary(Math.sqrt);
+    });
+
+
+// Квадрат числа
+document
+    .getElementById("btn_op_sqr")
+    .addEventListener("click", function () {
+
+        applyUnary(function (x) {
+            return x * x;
+        });
+    });
+
+
+// Обратное число (1/x)
+document
+    .getElementById("btn_op_inv")
+    .addEventListener("click", function () {
+
+        if (Number(currentNumber) === 0) {
+            showError(); // деление на ноль
+            return;
+        }
+
+        applyUnary(function (x) {
+            return 1 / x;
+        });
+    });
+
+
+// Модуль числа
+document
+    .getElementById("btn_op_abs")
+    .addEventListener("click", function () {
+
+        applyUnary(Math.abs);
+    });
+
+
+// Цифры
+document
+    .getElementById("btn_digit_0")
+    .addEventListener("click", () => inputDigit("0"));
+
+document
+    .getElementById("btn_digit_1")
+    .addEventListener("click", () => inputDigit("1"));
+
+document
+    .getElementById("btn_digit_2")
+    .addEventListener("click", () => inputDigit("2"));
+
+document
+    .getElementById("btn_digit_3")
+    .addEventListener("click", () => inputDigit("3"));
+
+document
+    .getElementById("btn_digit_4")
+    .addEventListener("click", () => inputDigit("4"));
+
+document
+    .getElementById("btn_digit_5")
+    .addEventListener("click", () => inputDigit("5"));
+
+document
+    .getElementById("btn_digit_6")
+    .addEventListener("click", () => inputDigit("6"));
+
+document
+    .getElementById("btn_digit_7")
+    .addEventListener("click", () => inputDigit("7"));
+
+document
+    .getElementById("btn_digit_8")
+    .addEventListener("click", () => inputDigit("8"));
+
+document
+    .getElementById("btn_digit_9")
+    .addEventListener("click", () => inputDigit("9"));
+
+
+// Точка
+document
+    .getElementById("btn_digit_dot")
+    .addEventListener("click", inputDot);
+
+
+// Операции
+document
+    .getElementById("btn_op_plus")
+    .addEventListener("click", () => chooseOperation("+"));
+
+document
+    .getElementById("btn_op_minus")
+    .addEventListener("click", () => chooseOperation("-"));
+
+document
+    .getElementById("btn_op_mult")
+    .addEventListener("click", () => chooseOperation("*"));
+
+document
+    .getElementById("btn_op_div")
+    .addEventListener("click", () => chooseOperation("/"));
+
+
+document
+    .getElementById("btn_op_equal")
+    .addEventListener("click", calculate);
+
 
 // ===== Своя формула =====
 // f(a, b) = (√(a² + b²) + |a − b|) / (1 + |a·b|)
-const formulaA = document.getElementById('formula-a');
-const formulaB = document.getElementById('formula-b');
-const formulaBtn = document.getElementById('formula-calc');
-const formulaResult = document.getElementById('formula-result');
+const formulaA = document.getElementById("formula-a");
+const formulaB = document.getElementById("formula-b");
+const formulaResult = document.getElementById("formula-result");
 
-function applyFormula() {
-  const a = parseFloat(formulaA.value);
-  const b = parseFloat(formulaB.value);
 
-  if (Number.isNaN(a) || Number.isNaN(b)) {
-    formulaResult.textContent = 'Error';
-    formulaResult.classList.add('error');
-    return;
-  }
+document
+    .getElementById("formula-calc")
+    .addEventListener("click", function () {
 
-  const numerator = Math.sqrt(a * a + b * b) + Math.abs(a - b);
-  const denominator = 1 + Math.abs(a * b);
-  const result = numerator / denominator;
+        const a = Number(formulaA.value);
+        const b = Number(formulaB.value);
 
-  if (Number.isNaN(result) || !Number.isFinite(result)) {
-    formulaResult.textContent = 'Error';
-    formulaResult.classList.add('error');
-    return;
-  }
+        if (Number.isNaN(a) || Number.isNaN(b)) {
+            formulaResult.textContent = "Error";
+            formulaResult.classList.add("error");
+            return;
+        }
 
-  formulaResult.classList.remove('error');
-  formulaResult.textContent = 'f(' + formatNumber(a) + ', ' + formatNumber(b) + ') = ' + formatNumber(result);
-}
+        const numerator = Math.sqrt(a * a + b * b) + Math.abs(a - b);
+        const denominator = 1 + Math.abs(a * b);
+        const answer = numerator / denominator;
 
-formulaBtn.addEventListener('click', applyFormula);
+        if (Number.isNaN(answer) || !Number.isFinite(answer)) {
+            formulaResult.textContent = "Error";
+            formulaResult.classList.add("error");
+            return;
+        }
 
-// ===== Переключение тёмной/светлой темы =====
-const themeToggleBtn = document.getElementById('theme-toggle');
-themeToggleBtn.addEventListener('click', () => {
-  document.body.classList.toggle('light');
-  themeToggleBtn.textContent = document.body.classList.contains('light') ? '☀️' : '🌙';
+        formulaResult.classList.remove("error");
+        formulaResult.textContent = "f(" + formatNumber(a) + ", " + formatNumber(b) + ") = " + formatNumber(answer);
+    });
+
+
+// Смена темы (кнопка в шапке)
+const themeButton = document.getElementById("themeButton");
+
+
+themeButton.addEventListener("click", function () {
+
+    document.body.classList.toggle("dark");
+
+    themeButton.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+
+    // Синхронизируем выпадающий список с темой
+    document.getElementById("style-select").value =
+        document.body.classList.contains("dark") ? "dark" : "light";
+
 });
 
-// ===== Выпадающий список смены акцентного цвета =====
-const accentSelect = document.getElementById('accent-select');
-accentSelect.addEventListener('change', (e) => {
-  document.body.classList.remove('theme-lime', 'theme-lime-dark', 'theme-mint');
-  document.body.classList.add(e.target.value);
+
+// Выпадающий список
+document
+    .getElementById("style-select")
+    .addEventListener("change", function () {
+
+        if (this.value === "dark") {
+            document.body.classList.add("dark");
+        } else {
+            document.body.classList.remove("dark");
+        }
+
+        themeButton.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+
+    });
+
+
+// Клавиатура
+document.addEventListener("keydown", function (event) {
+
+    // Не мешать вводу в полях формулы
+    if (event.target.tagName === "INPUT") {
+        return;
+    }
+
+    if (event.key >= "0" && event.key <= "9") {
+        inputDigit(event.key);
+    }
+
+
+    if (event.key === ".") {
+        inputDot();
+    }
+
+
+    if (event.key === "+") {
+        chooseOperation("+");
+    }
+
+
+    if (event.key === "-") {
+        chooseOperation("-");
+    }
+
+
+    if (event.key === "*") {
+        chooseOperation("*");
+    }
+
+
+    if (event.key === "/") {
+        chooseOperation("/");
+    }
+
+
+    if (event.key === "Enter" || event.key === "=") {
+        calculate();
+    }
+
+
+    if (event.key === "Escape") {
+
+        currentNumber = "0";
+        firstNumber = null;
+        operation = null;
+        shouldResetScreen = false;
+
+        updateScreen();
+    }
+
 });
-document.body.classList.add('theme-lime');
 
