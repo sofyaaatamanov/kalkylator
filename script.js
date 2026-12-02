@@ -9,20 +9,17 @@ let operator = null;
 let resetOnNextDigit = false;
 
 // ===== Форматирование чисел =====
-// Округляет до 10 значащих цифр; очень большое число -> 0;
-// бесконечность и NaN -> 'Error' (обрабатывается выше).
+// Округление до 10 значащих цифр; очень большое или очень малое число — 0.
 const MAX_VALUE = 1e15;
 const MIN_VALUE = 1e-12;
 
 function formatNumber(x) {
   if (typeof x !== 'number' || Number.isNaN(x)) return 'Error';
   if (!Number.isFinite(x)) return 'Error';
-  if (Math.abs(x) > MAX_VALUE) return '0';   // очень большое число — ноль
-  if (Math.abs(x) > 0 && Math.abs(x) < MIN_VALUE) return '0'; // очень малое — ноль
+  if (Math.abs(x) > MAX_VALUE) return '0';
+  if (Math.abs(x) > 0 && Math.abs(x) < MIN_VALUE) return '0';
   if (x === 0) return '0';
-  // Округление до 10 значащих цифр и удаление хвостов вроде 0.30000000000000004
   let s = String(parseFloat(x.toPrecision(10)));
-  // Научная запись (1e-7 и т.п.) переводим в обычный вид
   if (s.includes('e')) {
     const sign = x < 0 ? '-' : '';
     const fixed = Math.abs(x).toFixed(10);
@@ -77,9 +74,7 @@ function clearAll() {
 }
 
 function toggleSign() {
-  if (current === 'Error') return setError();
-  const x = parseFloat(current);
-  if (Number.isNaN(x)) return setError();
+  if (current === 'Error') return;
   current = current.startsWith('-') ? current.slice(1) : '-' + current;
   updateDisplay();
 }
@@ -111,7 +106,7 @@ function compute(a, b, op) {
     case '-': return a - b;
     case 'x': return a * b;
     case '/':
-      if (b === 0) return NaN;   // деление на ноль — ошибка
+      if (b === 0) return NaN;
       return a / b;
     default: return b;
   }
@@ -158,12 +153,12 @@ document.getElementById('btn_op_percent').addEventListener('click', toPercent);
 
 // Дополнительные функции
 document.getElementById('btn_op_sqrt').addEventListener('click', () => {
-  if (parseFloat(current) < 0) return setError(); // корень из отрицательного — ошибка
+  if (parseFloat(current) < 0) return setError();
   applyUnary(Math.sqrt);
 });
 document.getElementById('btn_op_sqr').addEventListener('click', () => applyUnary((x) => x * x));
 document.getElementById('btn_op_inv').addEventListener('click', () => {
-  if (parseFloat(current) === 0) return setError(); // 1/0 — ошибка
+  if (parseFloat(current) === 0) return setError();
   applyUnary((x) => 1 / x);
 });
 document.getElementById('btn_op_abs').addEventListener('click', () => applyUnary(Math.abs));
@@ -202,7 +197,7 @@ function applyFormula() {
   }
 
   formulaResult.classList.remove('error');
-  formulaResult.textContent = `f(${formatNumber(a)}, ${formatNumber(b)}) = ${formatNumber(result)}`;
+  formulaResult.textContent = 'f(' + formatNumber(a) + ', ' + formatNumber(b) + ') = ' + formatNumber(result);
 }
 
 formulaBtn.addEventListener('click', applyFormula);
