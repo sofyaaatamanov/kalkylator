@@ -1,40 +1,149 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Калькулятор — Золотое Яблоко style</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- СТИЛИ ВНУТРИ ФАЙЛА (чтобы точно не потерялись) -->
-  <style>
-    /* ЛР 1. Calculator — Золотое Яблоко style */
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --zy-dark: #121212;
-      --zy-gray: #f5f5f7;
-      --zy-text-muted: #9a9a9a;
-      --zy-error: #ff5252;
-    }
-    body.theme-lime      { --zy-accent: #b7e834; }
-    body.theme-lime-dark { --zy-accent: #9fd022; }
-    body.theme-mint      { --zy-accent: #6ee7b7; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: linear-gradient(135deg, #121212 0%, #2a2a2a 100%);
-      color: #fff;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      transition: background 0.3s ease;
-    }
-    body.light {
-      background: linear-gradient(135deg, #f5f5f7 0%, #ffffff 100%);
-      color: var(--zy-dark);
-    }
-    .page { width: 100%; max-width: 420px; display: flex; flex-direction: column;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛР 1. Калькулятор</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ТИТУЛЬНЫЙ ЭКРАН -->
+    <section class="hero" id="top">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-small">лабораторная работа № 1</p>
+            <h1 class="hero-logo">CALCULATOR</h1>
+            <p class="hero-description">веб-калькулятор на HTML, CSS и JavaScript</p>
+            <a class="hero-button" href="#calculator">к калькулятору</a>
+        </div>
+    </section>
+
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="logo">CALCULATOR</div>
+        <nav>
+            <a href="#calculator">Калькулятор</a>
+            <a href="#about">О работе</a>
+        </nav>
+        <button id="themeButton" class="theme-toggle" title="Сменить тему">🌙</button>
+    </header>
+
+    <main class="page">
+
+        <!-- ЗАГОЛОВОК -->
+        <div class="intro" id="calculator">
+            <p class="small-title">ЛАБОРАТОРНАЯ РАБОТА № 1</p>
+            <h1>Калькулятор</h1>
+            <p class="description">
+                Калькулятор с четырьмя дополнительными функциями, собственной формулой,
+                обработкой математических ошибок и переключением тёмной и светлой темы.
+            </p>
+        </div>
+
+        <!-- КАЛЬКУЛЯТОР -->
+        <div class="calculator">
+            <div id="result" class="result">0</div>
+
+            <div class="buttons">
+                <!-- Дополнительные функции -->
+                <button id="btn_op_sqrt" class="fn">√x</button>
+                <button id="btn_op_sqr" class="fn">x²</button>
+                <button id="btn_op_inv" class="fn">1/x</button>
+                <button id="btn_op_abs" class="fn">|x|</button>
+
+                <button id="btn_op_clear" class="special">C</button>
+                <button id="btn_op_sign" class="special">+/-</button>
+                <button id="btn_op_percent" class="special">%</button>
+                <button id="btn_op_div" class="operator">/</button>
+
+                <button id="btn_digit_7">7</button>
+                <button id="btn_digit_8">8</button>
+                <button id="btn_digit_9">9</button>
+                <button id="btn_op_mult" class="operator">x</button>
+
+                <button id="btn_digit_4">4</button>
+                <button id="btn_digit_5">5</button>
+                <button id="btn_digit_6">6</button>
+                <button id="btn_op_minus" class="operator">-</button>
+
+                <button id="btn_digit_1">1</button>
+                <button id="btn_digit_2">2</button>
+                <button id="btn_digit_3">3</button>
+                <button id="btn_op_plus" class="operator">+</button>
+
+                <button id="btn_digit_0" class="zero">0</button>
+                <button id="btn_digit_dot">.</button>
+                <button id="btn_op_equal" class="equal">=</button>
+            </div>
+        </div>
+
+        <!-- СВОЯ ФОРМУЛА -->
+        <div class="select-block">
+            <label>Своя формула: f(a, b) = (√(a² + b²) + |a − b|) / (1 + |a·b|)</label>
+            <div class="formula-inputs">
+                <input type="number" id="formula-a" class="formula-input" value="3" step="any" placeholder="a">
+                <input type="number" id="formula-b" class="formula-input" value="4" step="any" placeholder="b">
+                <button id="formula-calc" class="action-button">Посчитать</button>
+            </div>
+            <div id="formula-result" class="formula-result">f(3, 4) = 3.5</div>
+        </div>
+
+        <!-- ВЫПАДАЮЩИЙ СПИСОК: тема -->
+        <div class="select-block">
+            <label for="style-select">Тема оформления</label>
+            <select id="style-select">
+                <option value="light" selected>Светлая (бежевая)</option>
+                <option value="dark">Тёмная</option>
+            </select>
+        </div>
+
+        <!-- ИНФОРМАЦИЯ -->
+        <div class="about" id="about">
+            <div class="about-card">
+                <p class="section-label">О РАБОТЕ</p>
+                <p>
+                    <b>Цель работы:</b> <mark>знакомство</mark> с инструментами построения
+                    пользовательских интерфейсов web-сайтов — <mark>HTML</mark> и <mark>CSS</mark> —
+                    на примере верстки и стилизации калькулятора.
+                </p>
+            </div>
+
+            <div class="details">
+                <details>
+                    <summary>Автор</summary>
+                    <div class="details-content">
+                        <p>ФИО: Атаманова Софья Витальевна</p>
+                        <p>Группа: ИБМ3-54Б</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Реализованные функции</summary>
+                    <div class="details-content">
+                        <p>Четыре дополнительные кнопки: корень √x, квадрат x², обратное число 1/x, модуль |x|.</p>
+                        <p>Собственная формула f(a, b) = (√(a² + b²) + |a − b|) / (1 + |a·b|).</p>
+                        <p>Длинные числа округляются до 10 значащих цифр и выводятся в одну строку; слишком большие и слишком малые числа дают 0.</p>
+                        <p>Деление на ноль, корень из отрицательного числа и 1/0 выдают Error.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- КНОПКИ -->
+        <div class="actions">
+            <a class="action-button" href="https://github.com/sofyaaatamanov/kalkylator" target="_blank" rel="noopener noreferrer">GitHub-репозиторий</a>
+            <a class="action-button" href="#top">Наверх</a>
+        </div>
+
+        <!-- ПОДПИСЬ -->
+        <footer class="footer">ЛР выполнена Атамановой Софьей Витальевной, гр. ИБМ3-54Б</footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
 
