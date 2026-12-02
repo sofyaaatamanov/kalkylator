@@ -1,611 +1,790 @@
-/* ЛР 1. Calculator — Золотое Яблоко style */
+* {
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+/*фон*/
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    background: #f5f3ef;
+    color: #252525;
+
+    transition: 0.3s;
+}
+
+
+/* ТИТУЛЬНЫЙ ЭКРАН */
+
+.hero {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(35, 31, 28, 0.35),
+            rgba(35, 31, 28, 0.35)
+        ),
+        #9b8d82;
+}
+
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.12),
+            rgba(0, 0, 0, 0.35)
+        );
+}
+
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 800px;
+
+    padding: 40px 20px;
+
+    color: white;
+}
+
+
+.hero-small {
+    margin-bottom: 25px;
+
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+
+.hero-logo {
+    margin: 0;
+
+    font-family: Georgia, serif;
+
+    font-size: 78px;
+    font-weight: 400;
+    letter-spacing: 8px;
+    line-height: 1;
+}
+
+
+.hero-description {
+    margin: 30px 0;
+
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+
+.hero-button {
+    display: inline-block;
+
+    padding: 16px 30px;
+
+    border: 1px solid white;
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    transition: 0.3s;
+}
+
+
+.hero-button:hover {
+    background: white;
+    color: #252525;
+}
+
+
+@media (max-width: 600px) {
+    .hero-logo {
+        font-size: 44px;
+        letter-spacing: 4px;
+    }
+}
+
+
+.header {
+    width: 100%;
+
+    padding: 25px 6%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid #d8d2ca;
+
+    background: #f5f3ef;
+}
+
+
+.logo {
+    font-size: 20px;
+    font-weight: 500;
+
+    letter-spacing: 4px;
+}
+
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+/*калькулятор, о работе*/
+nav a {
+    color: #252525;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    transition: 0.2s;
+}
+
+
+nav a:hover {
+    color: #887568;
+}
+
+
+.page {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    padding: 70px 20px;
+}
+
+
+.intro {
+    margin-bottom: 50px;
+
+    text-align: center;
+}
+
+
+.small-title {
+    margin-bottom: 20px;
+
+    font-size: 12px;
+    letter-spacing: 3px;
+
+    color: #887568;
+}
+
+
+.intro h1 {
+    margin: 0;
+
+    font-family: Georgia, serif;
+
+    font-size: 48px;
+    font-weight: 400;
+
+    line-height: 1.1;
+}
+
+
+.description {
+    max-width: 500px;
+
+    margin: 25px auto 0;
+
+    color: #777;
+
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* КАЛЬКУЛЯТОР */
+
+.calculator {
+    width: 380px;
+
+    margin: 0 auto;
+
+    padding: 22px;
+
+    background: #ffffff;
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.08);
+}
+
+
+.result {
+    width: 100%;
+    height: 120px;
+
+    margin-bottom: 15px;
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    overflow-x: auto;
+
+    white-space: nowrap;
+
+    background: #e8e3dc;
+    color: #6f5d52;
+
+    border-radius: 18px;
+
+    font-family: Georgia, serif;
+
+    font-size: 42px;
+    font-weight: 700;
+
+    transition: 0.3s;
+}
+
+
+.buttons {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 10px;
+}
+
+
+.buttons button {
+    height: 65px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 4px;
+
+    background: #887568;
+    color: white;
+
+    font-size: 20px;
+    font-weight: 400;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        transform 0.15s;
+}
+
+
+.buttons button:hover {
+    background: #6f5d52;
+}
+
+
+.buttons button:active {
+    transform: scale(0.94);
+}
+
+
+.buttons .special {
+    background: #c4beb3;
+    color: #252525;
+}
+
+
+.buttons .special:hover {
+    background: #aaa398;
+}
+
+
+.buttons .operator {
+    background: #6f5d52;
+}
+
+
+.buttons .operator:hover {
+    background: #51443c;
+}
+
+
+.buttons .equal {
+    grid-column: span 2;
+
+    background: #252525;
+}
+
+
+.buttons .equal:hover {
+    background: #444444;
+}
+
+
+.buttons .zero {
+    grid-column: span 2;
+}
+
+
+/* ИНФОРМАЦИЯ */
+
+.about {
+    margin-top: 70px;
+}
+
+
+.about-card {
+    padding: 30px;
+
+    background: #ffffff;
+
+    border-radius: 18px;
+
+    line-height: 1.7;
+}
+
+
+.section-label {
+    margin-top: 0;
+
+    color: #887568;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+}
+
+
+mark {
+    padding: 2px 6px;
+
+    background: #d8d2ca;
+
+    color: #252525;
+}
+
+
+.details {
+    margin-top: 20px;
+
+    background: #ffffff;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+}
+
+
+details {
+    border-bottom: 1px solid #ddd8d1;
+}
+
+
+details:last-child {
+    border-bottom: none;
+}
+
+
+summary {
+    padding: 20px;
+
+    cursor: pointer;
+
+    font-weight: 500;
+
+    list-style: none;
+}
+
+
+summary::after {
+    content: "+";
+
+    float: right;
+
+    font-size: 20px;
+}
+
+
+details[open] summary::after {
+    content: "−";
+}
+
+
+.details-content {
+    padding: 0 20px 20px;
+
+    color: #666;
+}
+
+
+/* SELECT */
+
+.select-block {
+    margin-top: 25px;
+
+    padding: 25px;
+
+    background: #ffffff;
+
+    border-radius: 18px;
+}
+
+
+.select-block label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 14px;
+}
+
+
+select {
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #d8d2ca;
+    border-radius: 4px;
+
+    background: #f5f3ef;
+    color: #252525;
+
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+
+/* КНОПКИ */
+
+.actions {
+    margin-top: 25px;
+
+    display: flex;
+    gap: 12px;
+}
+
+
+.action-button {
+    flex: 1;
+
+    padding: 15px;
+
+    border: none;
+    border-radius: 4px;
+
+    background: #887568;
+    color: white;
+
+    text-align: center;
+    text-decoration: none;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.action-button:hover {
+    background: #6f5d52;
+}
+
+
+/* FOOTER */
+
+.footer {
+    padding: 30px;
+
+    border-top: 1px solid #d8d2ca;
+
+    text-align: center;
+
+    color: #777;
+
+    font-size: 13px;
+}
+
+
+/* ТЁМНАЯ ТЕМА */
+
+body.dark {
+    background: #242321;
+    color: #eeeeea;
+}
+
+
+body.dark .header {
+    background: #242321;
+
+    border-color: #44413c;
+}
+
+
+body.dark nav a {
+    color: #eeeeea;
+}
+
+
+body.dark .calculator,
+body.dark .about-card,
+body.dark .details,
+body.dark .select-block {
+    background: #302e2a;
+}
+
+
+body.dark .result {
+    background: #403c36;
+    color: #e7d7c8;
+}
+
+
+body.dark .footer {
+    border-color: #44413c;
+}
+
+
+body.dark select {
+    background: #403c36;
+    color: white;
+
+    border-color: #555;
+}
+
+
+body.dark .buttons button {
+    background: #65584e;
+}
+
+
+body.dark .buttons .special {
+    background: #8b8176;
+}
+
+
+body.dark .buttons .equal {
+    background: #111111;
+}
+
+
+body.dark .details {
+    border-color: #44413c;
+}
+
+
+body.dark details {
+    border-color: #44413c;
+}
+
+
+/* АДАПТИВНОСТЬ */
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 20px;
+    }
+
+
+    nav {
+        gap: 10px;
+    }
+
+
+    nav a {
+        font-size: 12px;
+    }
+
+
+    .page {
+        padding: 45px 15px;
+    }
+
+
+    .intro h1 {
+        font-size: 36px;
+    }
+
+
+    .calculator {
+        width: 100%;
+        max-width: 380px;
+    }
+
+
+    .buttons button {
+        height: 58px;
+    }
+
+
+    .actions {
+        flex-direction: column;
+    }
+
+}
+
+
+/* ===== ДОПОЛНЕНИЕ: доп. функции, формула, кнопка темы, ошибки ===== */
 /* Атаманова Софья Витальевна, гр. ИБМ3-54Б */
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* Кнопка темы в шапке */
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid #d8d2ca;
+    border-radius: 4px;
+
+    background: transparent;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
 }
 
-:root {
-  --zy-dark: #121212;
-  --zy-gray: #f5f5f7;
-  --zy-text-muted: #9a9a9a;
-  --zy-error: #ff5252;
+
+.theme-toggle:hover {
+    background: #e8e3dc;
 }
 
-/* Акценты из селекта */
-body.theme-lime      { --zy-accent: #b7e834; }
-body.theme-lime-dark { --zy-accent: #9fd022; }
-body.theme-mint      { --zy-accent: #6ee7b7; }
 
-/* Тема по умолчанию — тёмная (как на сайте ЗЯ) */
-body {
-  font-family: 'Inter', sans-serif;
-  background: linear-gradient(135deg, #121212 0%, #2a2a2a 100%);
-  color: #fff;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  transition: background 0.3s ease;
+body.dark .theme-toggle {
+    border-color: #44413c;
 }
 
-/* Светлая тема — включается классом .light на body */
-body.light {
-  background: linear-gradient(135deg, #f5f5f7 0%, #ffffff 100%);
-  color: var(--zy-dark);
+
+body.dark .theme-toggle:hover {
+    background: #403c36;
 }
 
-.page {
-  width: 100%;
-  max-width: 420px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+
+/* Функциональные кнопки: √x, x², 1/x, |x| — контурные */
+.buttons .fn {
+    background: #ffffff;
+    border: 1px solid #c4beb3;
+    color: #6f5d52;
 }
 
-/* ===== Панель управления темой ===== */
-.controls {
-  display: flex;
-  gap: 8px;
-  justify-content: flex-end;
+
+.buttons .fn:hover {
+    background: #e8e3dc;
 }
 
-.theme-select,
-.theme-toggle-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #fff;
-  border-radius: 12px;
-  padding: 8px 12px;
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  cursor: pointer;
-  transition: all 0.2s ease;
+
+body.dark .buttons .fn {
+    background: #302e2a;
+    border-color: #55504a;
+    color: #e7d7c8;
 }
 
-body.light .theme-select,
-body.light .theme-toggle-btn {
-  background: #fff;
-  color: var(--zy-dark);
-  border: 1px solid #e0e0e0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+body.dark .buttons .fn:hover {
+    background: #403c36;
 }
 
-.theme-select:hover,
-.theme-toggle-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
 
-body.light .theme-select:hover,
-body.light .theme-toggle-btn:hover {
-  background: #f0f0f0;
-}
-
-/* ===== Калькулятор ===== */
-.calculator {
-  background: var(--zy-dark);
-  border-radius: 28px;
-  padding: 24px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-body.light .calculator {
-  background: #ffffff;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
-  border: 1px solid #eaeaea;
-}
-
-/* ===== Экран ===== */
-.result {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 20px;
-  padding: 24px;
-  font-size: 48px;
-  font-weight: 700;
-  text-align: right;
-  color: #fff;
-  margin-bottom: 24px;
-  min-height: 100px;
-  white-space: nowrap;
-  overflow-x: auto;
-  word-break: keep-all;
-  transition: background 0.3s ease, color 0.3s ease;
-  letter-spacing: -1px;
-}
-
-.result::-webkit-scrollbar {
-  height: 4px;
-}
-
-/* Состояние ошибки */
+/* Состояние ошибки на экране */
 .result.error {
-  color: var(--zy-error);
-  font-size: 36px;
+    color: #a33b2e;
+    font-size: 30px;
 }
 
-body.light .result {
-  background: var(--zy-gray);
-  color: var(--zy-dark);
+
+body.dark .result.error {
+    color: #ff8a7a;
 }
 
-/* ===== Сетка кнопок ===== */
-.buttons {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
 
-.my-btn {
-  border: none;
-  border-radius: 20px;
-  padding: 20px 0;
-  font-family: 'Inter', sans-serif;
-  font-size: 22px;
-  font-weight: 600;
-  cursor: pointer;
-  background: #2c2c2e;
-  color: #fff;
-  transition: transform 0.1s ease, background 0.2s ease;
-}
-
-body.light .my-btn {
-  background: var(--zy-gray);
-  color: var(--zy-dark);
-}
-
-.my-btn:hover {
-  transform: translateY(-2px);
-}
-
-.my-btn:active {
-  transform: scale(0.96);
-}
-
-/* Операции — лаймовые, как акцент ЗЯ */
-.my-btn.primary {
-  background: var(--zy-accent);
-  color: var(--zy-dark);
-}
-
-/* Служебные C, +/-, % */
-.my-btn.secondary {
-  background: rgba(255, 255, 255, 0.15);
-  color: #fff;
-}
-
-body.light .my-btn.secondary {
-  background: #e5e5ea;
-  color: var(--zy-dark);
-}
-
-/* Функциональные кнопки: √x, x², 1/x, |x| — контурный лайм */
-.my-btn.fn {
-  background: transparent;
-  border: 1.5px solid var(--zy-accent);
-  color: var(--zy-accent);
-  font-size: 19px;
-}
-
-.my-btn.fn:hover {
-  background: var(--zy-accent);
-  color: var(--zy-dark);
-}
-
-.my-btn.zero {
-  grid-column: span 2;
-}
-
-/* ===== Ссылка на GitHub ===== */
-.github-btn {
-  display: block;
-  text-align: center;
-  margin-top: 20px;
-  padding: 14px;
-  border-radius: 16px;
-  background: var(--zy-accent);
-  color: var(--zy-dark);
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 15px;
-  transition: filter 0.2s ease;
-}
-
-.github-btn:hover {
-  filter: brightness(1.1);
-}
-
-/* ===== Своя формула ===== */
-.formula {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 16px;
-  font-size: 14px;
-}
-
-body.light .formula {
-  background: #fff;
-  border: 1px solid #eaeaea;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-}
-
-.formula-title {
-  line-height: 1.5;
-  margin-bottom: 12px;
-}
-
+/* Поля и результат своей формулы */
 .formula-inputs {
-  display: flex;
-  gap: 8px;
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
 }
+
 
 .formula-input {
-  flex: 1;
-  min-width: 0;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
-  font-family: inherit;
-  font-size: 15px;
-  outline: none;
+    flex: 1;
+    min-width: 0;
+
+    padding: 12px;
+
+    border: 1px solid #d8d2ca;
+    border-radius: 4px;
+
+    background: #f5f3ef;
+    color: #252525;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    outline: none;
 }
 
-body.light .formula-input {
-  background: var(--zy-gray);
-  border: 1px solid #e0e0e0;
-  color: var(--zy-dark);
+
+body.dark .formula-input {
+    background: #403c36;
+    border-color: #555;
+    color: #ffffff;
 }
 
-.formula-btn {
-  padding: 10px 16px;
-  border: none;
-  border-radius: 10px;
-  background: var(--zy-accent);
-  color: var(--zy-dark);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: filter 0.2s ease;
-  white-space: nowrap;
-}
-
-.formula-btn:hover {
-  filter: brightness(1.1);
-}
 
 .formula-result {
-  margin-top: 12px;
-  font-size: 18px;
-  font-weight: 700;
-  word-break: break-all;
+    margin-top: 14px;
+
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+
+    word-break: break-all;
 }
+
+
+body.dark .formula-result {
+    color: #e7d7c8;
+}
+
 
 .formula-result.error {
-  color: var(--zy-error);
+    color: #a33b2e;
 }
 
-/* ===== Цель работы ===== */
-.lab-goal {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 16px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: #fff;
-}
 
-body.light .lab-goal {
-  background: #fff;
-  border: 1px solid #eaeaea;
-  color: var(--zy-dark);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-}
-
-.lab-goal b {
-  color: inherit;
-}
-
-.lab-goal mark {
-  background: var(--zy-accent);
-  color: var(--zy-dark);
-  padding: 0 4px;
-  border-radius: 4px;
-}
-
-/* ===== Автор ===== */
-.author-details {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 14px 16px;
-  font-size: 14px;
-}
-
-body.light .author-details {
-  background: #fff;
-  border: 1px solid #eaeaea;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-}
-
-.author-details summary {
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.author-details p {
-  margin-top: 8px;
-  color: var(--zy-text-muted);
-}
-
-body.light .author-details p {
-  color: #666;
-}
-
-/* ===== Подпись ===== */
-.footer {
-  text-align: center;
-  font-size: 13px;
-  color: var(--zy-text-muted);
-}
-
-body.light .footer {
-  color: #666;
-}
-/* ===== Контейнер страницы ===== */
-.page {
-  width: 100%;
-  max-width: 420px; /* Ограничиваем ширину, чтобы на ПК не было слишком широко */
-  display: flex;
-  flex-direction: column;
-  gap: 16px; /* Отступы между блоками */
-}
-
-/* ===== Панель управления темой ===== */
-.controls {
-  display: flex;
-  gap: 8px;
-  justify-content: flex-end; /* Прижимаем вправо */
-  align-items: center;
-}
-
-.theme-select, .theme-toggle-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #fff;
-  border-radius: 12px;
-  padding: 8px 12px;
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-/* Стили для светлой темы (инверсия цветов) */
-body.light .theme-select, body.light .theme-toggle-btn {
-  background: #fff;
-  color: var(--zy-dark);
-  border: 1px solid #e0e0e0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
-
-/* ===== Сам калькулятор (карточка) ===== */
-.calculator {
-  background: var(--zy-dark);
-  border-radius: 28px;
-  padding: 24px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-body.light .calculator {
-  background: #ffffff;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
-  border: 1px solid #eaeaea;
-}
-
-/* ===== Экран калькулятора ===== */
-.result {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 20px;
-  padding: 24px;
-  font-size: 48px;
-  font-weight: 700;
-  text-align: right;
-  color: #fff;
-  margin-bottom: 24px;
-  min-height: 100px;
-  white-space: nowrap;
-  overflow-x: auto;
-  word-break: keep-all;
-  letter-spacing: -1px;
-}
-
-body.light .result {
-  background: var(--zy-gray);
-  color: var(--zy-dark);
-}
-
-.result.error {
-  color: var(--zy-error);
-  font-size: 36px;
-}
-
-/* ===== Кнопки (сетка) ===== */
-.buttons {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr); /* 4 колонки */
-  gap: 12px;
-}
-
-.my-btn {
-  border: none;
-  border-radius: 20px;
-  padding: 20px 0;
-  font-family: 'Inter', sans-serif;
-  font-size: 22px;
-  font-weight: 600;
-  cursor: pointer;
-  background: #2c2c2e;
-  color: #fff;
-  transition: transform 0.1s ease, background 0.2s ease;
-}
-
-body.light .my-btn {
-  background: var(--zy-gray);
-  color: var(--zy-dark);
-}
-
-.my-btn:hover {
-  transform: translateY(-2px);
-}
-
-.my-btn:active {
-  transform: scale(0.96);
-}
-
-/* Цвет кнопок операций */
-.my-btn.primary {
-  background: var(--zy-accent);
-  color: var(--zy-dark);
-}
-
-.my-btn.secondary {
-  background: rgba(255, 255, 255, 0.15);
-  color: #fff;
-}
-
-body.light .my-btn.secondary {
-  background: #e5e5ea;
-  color: var(--zy-dark);
-}
-
-/* Кнопки функций (тонкие рамки) */
-.my-btn.fn {
-  background: transparent;
-  border: 1.5px solid var(--zy-accent);
-  color: var(--zy-accent);
-  font-size: 19px;
-}
-
-.my-btn.fn:hover {
-  background: var(--zy-accent);
-  color: var(--zy-dark);
-}
-
-/* Кнопка "0" занимает 2 ячейки */
-.my-btn.zero {
-  grid-column: span 2;
-}
-
-/* ===== Дополнительные блоки (формула, футер) ===== */
-.github-btn {
-  display: block;
-  text-align: center;
-  margin-top: 20px;
-  padding: 14px;
-  border-radius: 16px;
-  background: var(--zy-accent);
-  color: var(--zy-dark);
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 15px;
-}
-
-.formula {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 16px;
-  font-size: 14px;
-}
-
-body.light .formula {
-  background: #fff;
-  border: 1px solid #eaeaea;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-}
-
-.formula-inputs {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.formula-input {
-  flex: 1;
-  min-width: 0;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
-  font-family: inherit;
-  font-size: 15px;
-  outline: none;
-}
-
-body.light .formula-input {
-  background: var(--zy-gray);
-  border: 1px solid #e0e0e0;
-  color: var(--zy-dark);
-}
-
-.formula-btn {
-  padding: 10px 16px;
-  border: none;
-  border-radius: 10px;
-  background: var(--zy-accent);
-  color: var(--zy-dark);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.lab-goal, .author-details {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 14px 16px;
-  font-size: 14px;
-}
-
-body.light .lab-goal, body.light .author-details {
-  background: #fff;
-  border: 1px solid #eaeaea;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-}
-
-.author-details summary {
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.author-details p {
-  margin-top: 8px;
-  color: var(--zy-text-muted);
-}
-
-body.light .author-details p {
-  color: #666;
-}
-
-.footer {
-  text-align: center;
-  font-size: 13px;
-  color: var(--zy-text-muted);
-}
-
-body.light .footer {
-  color: #666;
+body.dark .formula-result.error {
+    color: #ff8a7a;
 }
 
 
