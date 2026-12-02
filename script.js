@@ -6,6 +6,20 @@ let operation = null;
 let shouldResetScreen = false;
 
 
+// ===== Безопасная привязка кнопок =====
+// Если элемента нет в HTML — скрипт не падает, а пишет предупреждение в консоль.
+function on(id, handler) {
+
+    const el = document.getElementById(id);
+
+    if (el !== null) {
+        el.addEventListener("click", handler);
+    } else {
+        console.warn("Не найден элемент с id: " + id);
+    }
+}
+
+
 // ===== Форматирование чисел =====
 // Округление до 10 значащих цифр; очень большое или очень малое число — 0.
 const MAX_VALUE = 1e15;
@@ -33,6 +47,7 @@ function formatNumber(x) {
 
 // Вывод числа на экран
 function updateScreen() {
+
     result.textContent = currentNumber;
     result.classList.toggle("error", currentNumber === "Error");
 }
@@ -40,6 +55,7 @@ function updateScreen() {
 
 // Показ ошибки
 function showError() {
+
     currentNumber = "Error";
     firstNumber = null;
     operation = null;
@@ -190,174 +206,136 @@ function applyUnary(fn) {
 }
 
 
+// ===== Кнопки калькулятора =====
+
 // Очистка
-document
-    .getElementById("btn_op_clear")
-    .addEventListener("click", function () {
+on("btn_op_clear", function () {
 
-        currentNumber = "0";
-        firstNumber = null;
-        operation = null;
-        shouldResetScreen = false;
+    currentNumber = "0";
+    firstNumber = null;
+    operation = null;
+    shouldResetScreen = false;
 
-        updateScreen();
-    });
+    updateScreen();
+});
 
 
 // Плюс / минус
-document
-    .getElementById("btn_op_sign")
-    .addEventListener("click", function () {
+on("btn_op_sign", function () {
 
-        if (currentNumber !== "0" && currentNumber !== "Error") {
-            currentNumber = String(
-                Number(currentNumber) * -1
-            );
-        }
+    if (currentNumber !== "0" && currentNumber !== "Error") {
+        currentNumber = String(Number(currentNumber) * -1);
+    }
 
-        updateScreen();
-    });
+    updateScreen();
+});
 
 
 // Проценты
-document
-    .getElementById("btn_op_percent")
-    .addEventListener("click", function () {
+on("btn_op_percent", function () {
 
-        if (currentNumber === "Error") return;
+    if (currentNumber === "Error") return;
 
-        currentNumber = formatNumber(Number(currentNumber) / 100);
+    currentNumber = formatNumber(Number(currentNumber) / 100);
 
-        if (currentNumber === "Error") {
-            showError();
-            return;
-        }
+    if (currentNumber === "Error") {
+        showError();
+        return;
+    }
 
-        shouldResetScreen = true;
+    shouldResetScreen = true;
 
-        updateScreen();
-    });
+    updateScreen();
+});
 
 
 // Корень из числа
-document
-    .getElementById("btn_op_sqrt")
-    .addEventListener("click", function () {
+on("btn_op_sqrt", function () {
 
-        if (Number(currentNumber) < 0) {
-            showError(); // корень из отрицательного числа
-            return;
-        }
+    if (Number(currentNumber) < 0) {
+        showError(); // корень из отрицательного числа
+        return;
+    }
 
-        applyUnary(Math.sqrt);
-    });
+    applyUnary(Math.sqrt);
+});
 
 
 // Квадрат числа
-document
-    .getElementById("btn_op_sqr")
-    .addEventListener("click", function () {
+on("btn_op_sqr", function () {
 
-        applyUnary(function (x) {
-            return x * x;
-        });
+    applyUnary(function (x) {
+        return x * x;
     });
+});
 
 
 // Обратное число (1/x)
-document
-    .getElementById("btn_op_inv")
-    .addEventListener("click", function () {
+on("btn_op_inv", function () {
 
-        if (Number(currentNumber) === 0) {
-            showError(); // деление на ноль
-            return;
-        }
+    if (Number(currentNumber) === 0) {
+        showError(); // деление на ноль
+        return;
+    }
 
-        applyUnary(function (x) {
-            return 1 / x;
-        });
+    applyUnary(function (x) {
+        return 1 / x;
     });
+});
 
 
 // Модуль числа
-document
-    .getElementById("btn_op_abs")
-    .addEventListener("click", function () {
+on("btn_op_abs", function () {
 
-        applyUnary(Math.abs);
-    });
+    applyUnary(Math.abs);
+});
 
 
 // Цифры
-document
-    .getElementById("btn_digit_0")
-    .addEventListener("click", () => inputDigit("0"));
+["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"].forEach(function (d) {
 
-document
-    .getElementById("btn_digit_1")
-    .addEventListener("click", () => inputDigit("1"));
+    const btn = document.getElementById("btn_digit_" + d);
 
-document
-    .getElementById("btn_digit_2")
-    .addEventListener("click", () => inputDigit("2"));
+    if (btn !== null) {
+        btn.addEventListener("click", function () {
+            inputDigit(d);
+        });
+    } else {
+        console.warn("Не найдена кнопка: btn_digit_" + d);
+    }
 
-document
-    .getElementById("btn_digit_3")
-    .addEventListener("click", () => inputDigit("3"));
-
-document
-    .getElementById("btn_digit_4")
-    .addEventListener("click", () => inputDigit("4"));
-
-document
-    .getElementById("btn_digit_5")
-    .addEventListener("click", () => inputDigit("5"));
-
-document
-    .getElementById("btn_digit_6")
-    .addEventListener("click", () => inputDigit("6"));
-
-document
-    .getElementById("btn_digit_7")
-    .addEventListener("click", () => inputDigit("7"));
-
-document
-    .getElementById("btn_digit_8")
-    .addEventListener("click", () => inputDigit("8"));
-
-document
-    .getElementById("btn_digit_9")
-    .addEventListener("click", () => inputDigit("9"));
+});
 
 
 // Точка
-document
-    .getElementById("btn_digit_dot")
-    .addEventListener("click", inputDot);
+on("btn_digit_dot", inputDot);
 
 
 // Операции
-document
-    .getElementById("btn_op_plus")
-    .addEventListener("click", () => chooseOperation("+"));
+const opButtons = {
+    "btn_op_plus": "+",
+    "btn_op_minus": "-",
+    "btn_op_mult": "*",
+    "btn_op_div": "/"
+};
 
-document
-    .getElementById("btn_op_minus")
-    .addEventListener("click", () => chooseOperation("-"));
+Object.keys(opButtons).forEach(function (id) {
 
-document
-    .getElementById("btn_op_mult")
-    .addEventListener("click", () => chooseOperation("*"));
+    const btn = document.getElementById(id);
 
-document
-    .getElementById("btn_op_div")
-    .addEventListener("click", () => chooseOperation("/"));
+    if (btn !== null) {
+        btn.addEventListener("click", function () {
+            chooseOperation(opButtons[id]);
+        });
+    } else {
+        console.warn("Не найдена кнопка: " + id);
+    }
+
+});
 
 
-document
-    .getElementById("btn_op_equal")
-    .addEventListener("click", calculate);
+// Равно
+on("btn_op_equal", calculate);
 
 
 // ===== Своя формула =====
@@ -367,74 +345,83 @@ const formulaB = document.getElementById("formula-b");
 const formulaResult = document.getElementById("formula-result");
 
 
-document
-    .getElementById("formula-calc")
-    .addEventListener("click", function () {
+function applyFormula() {
 
-        const a = Number(formulaA.value);
-        const b = Number(formulaB.value);
+    const a = Number(formulaA.value);
+    const b = Number(formulaB.value);
 
-        if (Number.isNaN(a) || Number.isNaN(b)) {
-            formulaResult.textContent = "Error";
-            formulaResult.classList.add("error");
-            return;
-        }
+    if (Number.isNaN(a) || Number.isNaN(b)) {
+        formulaResult.textContent = "Error";
+        formulaResult.classList.add("error");
+        return;
+    }
 
-        const numerator = Math.sqrt(a * a + b * b) + Math.abs(a - b);
-        const denominator = 1 + Math.abs(a * b);
-        const answer = numerator / denominator;
+    const numerator = Math.sqrt(a * a + b * b) + Math.abs(a - b);
+    const denominator = 1 + Math.abs(a * b);
+    const answer = numerator / denominator;
 
-        if (Number.isNaN(answer) || !Number.isFinite(answer)) {
-            formulaResult.textContent = "Error";
-            formulaResult.classList.add("error");
-            return;
-        }
+    if (Number.isNaN(answer) || !Number.isFinite(answer)) {
+        formulaResult.textContent = "Error";
+        formulaResult.classList.add("error");
+        return;
+    }
 
-        formulaResult.classList.remove("error");
-        formulaResult.textContent = "f(" + formatNumber(a) + ", " + formatNumber(b) + ") = " + formatNumber(answer);
-    });
+    formulaResult.classList.remove("error");
+    formulaResult.textContent = "f(" + formatNumber(a) + ", " + formatNumber(b) + ") = " + formatNumber(answer);
+}
+
+
+on("formula-calc", applyFormula);
 
 
 // ===== Смена темы =====
 
-// Кнопка в шапке
-document
-    .getElementById("themeButton")
-    .addEventListener("click", function () {
+const themeButton = document.getElementById("themeButton");
 
-        document.body.classList.toggle("dark");
 
-        const isDark = document.body.classList.contains("dark");
+function setTheme(value) {
 
-        this.textContent = isDark ? "🌙" : "☀️";
+    document.body.classList.remove("dark");
+    document.body.classList.remove("light");
 
-        // Синхронизируем выпадающий список
-        document.getElementById("style-select").value = isDark ? "dark" : "light";
+    if (value === "dark") {
+        document.body.classList.add("dark");
+    }
 
-    });
+    if (value === "light") {
+        document.body.classList.add("light");
+    }
+
+    const isDark = document.body.classList.contains("dark") ||
+        !document.body.classList.contains("light");
+
+    if (themeButton !== null) {
+        themeButton.textContent = isDark ? "🌙" : "☀️";
+    }
+
+    const select = document.getElementById("style-select");
+
+    if (select !== null) {
+        select.value = isDark ? "dark" : "light";
+    }
+}
+
+
+// Кнопка темы в шапке
+on("themeButton", function () {
+
+    const isDark = document.body.classList.contains("dark") ||
+        !document.body.classList.contains("light");
+
+    setTheme(isDark ? "light" : "dark");
+});
 
 
 // Выпадающий список
-document
-    .getElementById("style-select")
-    .addEventListener("change", function () {
+on("style-select", function () {
 
-        document.body.classList.remove("dark");
-        document.body.classList.remove("light");
-
-        if (this.value === "dark") {
-            document.body.classList.add("dark");
-        }
-
-        if (this.value === "light") {
-            document.body.classList.add("light");
-        }
-
-        const isDark = document.body.classList.contains("dark");
-
-        document.getElementById("themeButton").textContent = isDark ? "🌙" : "☀️";
-
-    });
+    setTheme(this.value);
+});
 
 
 // Клавиатура
