@@ -8,11 +8,9 @@
 }
 
 :root {
-  --zy-lime: #b7e834;    /* Фирменный лайм ЗЯ */
-  --zy-lime-dark: #9fd022;
-  --zy-dark: #121212;    /* Глубокий черный */
+  --zy-dark: #121212;       /* Глубокий черный */
   --zy-light: #ffffff;
-  --zy-gray: #f5f5f7;    /* Светло-серый для кнопок */
+  --zy-gray: #f5f5f7;       /* Светло-серый для кнопок */
   --zy-text-muted: #9a9a9a;
 }
 
@@ -23,6 +21,7 @@ body.theme-mint      { --zy-accent: #6ee7b7; }
 
 body { --zy-accent: #b7e834; }
 
+/* Тема по умолчанию — тёмная (как на сайте ЗЯ) */
 body {
   font-family: 'Inter', sans-serif;
   background: linear-gradient(135deg, #121212 0%, #2a2a2a 100%);
@@ -35,6 +34,7 @@ body {
   transition: background 0.3s ease;
 }
 
+/* Светлая тема — включается классом .light на body */
 body.light {
   background: linear-gradient(135deg, #f5f5f7 0%, #ffffff 100%);
   color: var(--zy-dark);
@@ -48,7 +48,7 @@ body.light {
   gap: 16px;
 }
 
-/* Панель управления темой */
+/* ===== Панель управления темой ===== */
 .controls {
   display: flex;
   gap: 8px;
@@ -86,7 +86,182 @@ body.light .theme-toggle-btn:hover {
   background: #f0f0f0;
 }
 
-/* Калькулятор */
+/* ===== Калькулятор ===== */
 .calculator {
   background: var(--zy-dark);
+  border-radius: 28px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+body.light .calculator {
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+  border: 1px solid #eaeaea;
+}
+
+/* ===== Экран ===== */
+.result {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 24px;
+  font-size: 48px;
+  font-weight: 700;
+  text-align: right;
+  color: #fff;
+  margin-bottom: 24px;
+  min-height: 100px;
+  word-break: break-all;
+  transition: background 0.3s ease, color 0.3s ease;
+  letter-spacing: -1px;
+}
+
+body.light .result {
+  background: var(--zy-gray);
+  color: var(--zy-dark);
+}
+
+/* ===== Сетка кнопок ===== */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.my-btn {
+  border: none;
+  border-radius: 20px;
+  padding: 20px 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #2c2c2e;
+  color: #fff;
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+
+body.light .my-btn {
+  background: var(--zy-gray);
+  color: var(--zy-dark);
+}
+
+.my-btn:hover {
+  transform: translateY(-2px);
+}
+
+.my-btn:active {
+  transform: scale(0.96);
+}
+
+/* Операции — лаймовые, как акцент ЗЯ */
+.my-btn.primary {
+  background: var(--zy-accent);
+  color: var(--zy-dark);
+}
+
+/* Служебные C, +/-, % */
+.my-btn.secondary {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+body.light .my-btn.secondary {
+  background: #e5e5ea;
+  color: var(--zy-dark);
+}
+
+.my-btn.zero {
+  grid-column: span 2;
+}
+
+/* ===== Ссылка на GitHub ===== */
+.github-btn {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--zy-accent);
+  color: var(--zy-dark);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  transition: filter 0.2s ease;
+}
+
+.github-btn:hover {
+  filter: brightness(1.1);
+}
+
+/* ===== Цель работы ===== */
+.lab-goal {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #fff;
+}
+
+body.light .lab-goal {
+  background: #fff;
+  border: 1px solid #eaeaea;
+  color: var(--zy-dark);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.lab-goal b {
+  color: inherit;
+}
+
+.lab-goal mark {
+  background: var(--zy-accent);
+  color: var(--zy-dark);
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+/* ===== Автор ===== */
+.author-details {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 14px;
+}
+
+body.light .author-details {
+  background: #fff;
+  border: 1px solid #eaeaea;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.author-details summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.author-details p {
+  margin-top: 8px;
+  color: var(--zy-text-muted);
+}
+
+body.light .author-details p {
+  color: #666;
+}
+
+/* ===== Подпись ===== */
+.footer {
+  text-align: center;
+  font-size: 13px;
+  color: var(--zy-text-muted);
+}
+
+body.light .footer {
+  color: #666;
+}
+
 
