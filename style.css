@@ -12,6 +12,7 @@
   --zy-light: #ffffff;
   --zy-gray: #f5f5f7;       /* Светло-серый для кнопок */
   --zy-text-muted: #9a9a9a;
+  --zy-error: #ff5252;      /* Цвет ошибки */
 }
 
 /* Акценты из селекта */
@@ -112,9 +113,21 @@ body.light .calculator {
   color: #fff;
   margin-bottom: 24px;
   min-height: 100px;
-  word-break: break-all;
+  white-space: nowrap;      /* длинные числа — в одну строку */
+  overflow-x: auto;         /* с прокруткой, если не влезает */
+  word-break: keep-all;
   transition: background 0.3s ease, color 0.3s ease;
   letter-spacing: -1px;
+}
+
+.result::-webkit-scrollbar {
+  height: 4px;
+}
+
+/* Состояние ошибки */
+.result.error {
+  color: var(--zy-error);
+  font-size: 36px;
 }
 
 body.light .result {
@@ -172,6 +185,19 @@ body.light .my-btn.secondary {
   color: var(--zy-dark);
 }
 
+/* Функциональные кнопки: √x, x², 1/x, |x| — контурный лайм */
+.my-btn.fn {
+  background: transparent;
+  border: 1.5px solid var(--zy-accent);
+  color: var(--zy-accent);
+  font-size: 19px;
+}
+
+.my-btn.fn:hover {
+  background: var(--zy-accent);
+  color: var(--zy-dark);
+}
+
 .my-btn.zero {
   grid-column: span 2;
 }
@@ -193,6 +219,79 @@ body.light .my-btn.secondary {
 
 .github-btn:hover {
   filter: brightness(1.1);
+}
+
+/* ===== Своя формула ===== */
+.formula {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 16px;
+  font-size: 14px;
+}
+
+body.light .formula {
+  background: #fff;
+  border: 1px solid #eaeaea;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.formula-title {
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.formula-inputs {
+  display: flex;
+  gap: 8px;
+}
+
+.formula-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+body.light .formula-input {
+  background: var(--zy-gray);
+  border: 1px solid #e0e0e0;
+  color: var(--zy-dark);
+}
+
+.formula-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: var(--zy-accent);
+  color: var(--zy-dark);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+  white-space: nowrap;
+}
+
+.formula-btn:hover {
+  filter: brightness(1.1);
+}
+
+.formula-result {
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.formula-result.error {
+  color: var(--zy-error);
 }
 
 /* ===== Цель работы ===== */
