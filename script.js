@@ -9,13 +9,14 @@ let shouldResetScreen = false;
 // Вывод числа на экран
 function updateScreen() {
     result.textContent = currentNumber;
+    result.classList.toggle("error", currentNumber === "Ошибка");
 }
 
 
 // Ввод цифры
 function inputDigit(digit) {
 
-    if (currentNumber === "0" || shouldResetScreen) {
+    if (currentNumber === "Ошибка" || currentNumber === "0" || shouldResetScreen) {
         currentNumber = digit;
         shouldResetScreen = false;
     } else {
@@ -28,6 +29,8 @@ function inputDigit(digit) {
 
 // Ввод точки
 function inputDot() {
+
+    if (currentNumber === "Ошибка") return;
 
     if (shouldResetScreen) {
         currentNumber = "0";
@@ -45,8 +48,12 @@ function inputDot() {
 // Выбор операции
 function chooseOperation(selectedOperation) {
 
+    if (currentNumber === "Ошибка") return;
+
     if (firstNumber !== null && operation !== null) {
         calculate();
+
+        if (currentNumber === "Ошибка") return;
     }
 
     firstNumber = Number(currentNumber);
@@ -113,6 +120,95 @@ function calculate() {
 }
 
 
+// ===== Дополнительные функции: корень, квадрат, обратное число, модуль =====
+
+function applyUnary(fn) {
+
+    if (currentNumber === "Ошибка") return;
+
+    const x = Number(currentNumber);
+    const answer = fn(x);
+
+    if (Number.isNaN(answer) || !Number.isFinite(answer)) {
+        currentNumber = "Ошибка";
+        firstNumber = null;
+        operation = null;
+
+        updateScreen();
+
+        return;
+    }
+
+    currentNumber = String(
+        Number(answer.toFixed(8))
+    );
+
+    shouldResetScreen = true;
+
+    updateScreen();
+}
+
+
+// Корень из числа
+document
+    .getElementById("btn_op_sqrt")
+    .addEventListener("click", function () {
+
+        if (Number(currentNumber) < 0) {
+            currentNumber = "Ошибка"; // корень из отрицательного числа
+            firstNumber = null;
+            operation = null;
+
+            updateScreen();
+
+            return;
+        }
+
+        applyUnary(Math.sqrt);
+    });
+
+
+// Квадрат числа
+document
+    .getElementById("btn_op_sqr")
+    .addEventListener("click", function () {
+
+        applyUnary(function (x) {
+            return x * x;
+        });
+    });
+
+
+// Обратное число (1/x)
+document
+    .getElementById("btn_op_inv")
+    .addEventListener("click", function () {
+
+        if (Number(currentNumber) === 0) {
+            currentNumber = "Ошибка"; // деление на ноль
+            firstNumber = null;
+            operation = null;
+
+            updateScreen();
+
+            return;
+        }
+
+        applyUnary(function (x) {
+            return 1 / x;
+        });
+    });
+
+
+// Модуль числа
+document
+    .getElementById("btn_op_abs")
+    .addEventListener("click", function () {
+
+        applyUnary(Math.abs);
+    });
+
+
 // Очистка
 document
     .getElementById("btn_op_clear")
@@ -132,7 +228,7 @@ document
     .getElementById("btn_op_sign")
     .addEventListener("click", function () {
 
-        if (currentNumber !== "0") {
+        if (currentNumber !== "0" && currentNumber !== "Ошибка") {
             currentNumber = String(
                 Number(currentNumber) * -1
             );
@@ -146,6 +242,8 @@ document
 document
     .getElementById("btn_op_percent")
     .addEventListener("click", function () {
+
+        if (currentNumber === "Ошибка") return;
 
         currentNumber = String(
             Number(currentNumber) / 100
@@ -226,13 +324,67 @@ document
     .addEventListener("click", calculate);
 
 
-// Смена темы
+// ===== Своя формула =====
+// f(a, b) = (√(a² + b²) + |a − b|) / (1 + |a·b|)
+const formulaA = document.getElementById("formula-a");
+const formulaB = document.getElementById("formula-b");
+const formulaResult = document.getElementById("formula-result");
+
+
+if (formulaA !== null && formulaB !== null && formulaResult !== null) {
+
+    document
+        .getElementById("formula-calc")
+        .addEventListener("click", function () {
+
+            const a = Number(formulaA.value);
+            const b = Number(formulaB.value);
+
+            if (Number.isNaN(a) || Number.isNaN(b)) {
+                formulaResult.textContent = "Ошибка";
+                formulaResult.classList.add("error");
+                return;
+            }
+
+            const numerator = Math.sqrt(a * a + b * b) + Math.abs(a - b);
+            const denominator = 1 + Math.abs(a * b);
+            const answer = numerator / denominator;
+
+            if (Number.isNaN(answer) || !Number.isFinite(answer)) {
+                formulaResult.textContent = "Ошибка";
+                formulaResult.classList.add("error");
+                return;
+            }
+
+            formulaResult.classList.remove("error");
+            formulaResult.textContent = "f(" + a + ", " + b + ") = " + Number(answer.toFixed(8));
+        });
+}
+
+
+// ===== Смена темы =====
+
+// Кнопка в шапке: переключает тёмную <-> светлую
 document
     .getElementById("themeButton")
     .addEventListener("click", function () {
 
-        document.body.classList.toggle("dark");
+        const isLight = document.body.classList.contains("beige");
 
+        if (isLight) {
+            document.body.classList.remove("beige");
+            this.textContent = "🌙";
+        } else {
+            document.body.classList.add("beige");
+            this.textContent = "☀️";
+        }
+
+        // Синхронизируем выпадающий список
+        const select = document.getElementById("style-select");
+
+        if (select !== null) {
+            select.value = isLight ? "dark" : "beige";
+        }
     });
 
 
@@ -241,21 +393,24 @@ document
     .getElementById("style-select")
     .addEventListener("change", function () {
 
-        document.body.classList.remove("dark");
         document.body.classList.remove("beige");
-
-        if (this.value === "dark") {
-            document.body.classList.add("dark");
-        }
 
         if (this.value === "beige") {
             document.body.classList.add("beige");
         }
+
+        document.getElementById("themeButton").textContent =
+            this.value === "beige" ? "☀️" : "🌙";
     });
 
 
 // Клавиатура
 document.addEventListener("keydown", function (event) {
+
+    // Не мешать вводу в полях формулы
+    if (event.target.tagName === "INPUT") {
+        return;
+    }
 
     if (event.key >= "0" && event.key <= "9") {
         inputDigit(event.key);
@@ -297,6 +452,7 @@ document.addEventListener("keydown", function (event) {
         currentNumber = "0";
         firstNumber = null;
         operation = null;
+        shouldResetScreen = false;
 
         updateScreen();
     }
