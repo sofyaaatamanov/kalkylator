@@ -359,6 +359,254 @@ body.light .author-details p {
 body.light .footer {
   color: #666;
 }
+/* ===== Контейнер страницы ===== */
+.page {
+  width: 100%;
+  max-width: 420px; /* Ограничиваем ширину, чтобы на ПК не было слишком широко */
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Отступы между блоками */
+}
+
+/* ===== Панель управления темой ===== */
+.controls {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end; /* Прижимаем вправо */
+  align-items: center;
+}
+
+.theme-select, .theme-toggle-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Стили для светлой темы (инверсия цветов) */
+body.light .theme-select, body.light .theme-toggle-btn {
+  background: #fff;
+  color: var(--zy-dark);
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* ===== Сам калькулятор (карточка) ===== */
+.calculator {
+  background: var(--zy-dark);
+  border-radius: 28px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+body.light .calculator {
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+  border: 1px solid #eaeaea;
+}
+
+/* ===== Экран калькулятора ===== */
+.result {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 24px;
+  font-size: 48px;
+  font-weight: 700;
+  text-align: right;
+  color: #fff;
+  margin-bottom: 24px;
+  min-height: 100px;
+  white-space: nowrap;
+  overflow-x: auto;
+  word-break: keep-all;
+  letter-spacing: -1px;
+}
+
+body.light .result {
+  background: var(--zy-gray);
+  color: var(--zy-dark);
+}
+
+.result.error {
+  color: var(--zy-error);
+  font-size: 36px;
+}
+
+/* ===== Кнопки (сетка) ===== */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 колонки */
+  gap: 12px;
+}
+
+.my-btn {
+  border: none;
+  border-radius: 20px;
+  padding: 20px 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #2c2c2e;
+  color: #fff;
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+
+body.light .my-btn {
+  background: var(--zy-gray);
+  color: var(--zy-dark);
+}
+
+.my-btn:hover {
+  transform: translateY(-2px);
+}
+
+.my-btn:active {
+  transform: scale(0.96);
+}
+
+/* Цвет кнопок операций */
+.my-btn.primary {
+  background: var(--zy-accent);
+  color: var(--zy-dark);
+}
+
+.my-btn.secondary {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+body.light .my-btn.secondary {
+  background: #e5e5ea;
+  color: var(--zy-dark);
+}
+
+/* Кнопки функций (тонкие рамки) */
+.my-btn.fn {
+  background: transparent;
+  border: 1.5px solid var(--zy-accent);
+  color: var(--zy-accent);
+  font-size: 19px;
+}
+
+.my-btn.fn:hover {
+  background: var(--zy-accent);
+  color: var(--zy-dark);
+}
+
+/* Кнопка "0" занимает 2 ячейки */
+.my-btn.zero {
+  grid-column: span 2;
+}
+
+/* ===== Дополнительные блоки (формула, футер) ===== */
+.github-btn {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--zy-accent);
+  color: var(--zy-dark);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.formula {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 16px;
+  font-size: 14px;
+}
+
+body.light .formula {
+  background: #fff;
+  border: 1px solid #eaeaea;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.formula-inputs {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.formula-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+body.light .formula-input {
+  background: var(--zy-gray);
+  border: 1px solid #e0e0e0;
+  color: var(--zy-dark);
+}
+
+.formula-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: var(--zy-accent);
+  color: var(--zy-dark);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lab-goal, .author-details {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 14px;
+}
+
+body.light .lab-goal, body.light .author-details {
+  background: #fff;
+  border: 1px solid #eaeaea;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.author-details summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.author-details p {
+  margin-top: 8px;
+  color: var(--zy-text-muted);
+}
+
+body.light .author-details p {
+  color: #666;
+}
+
+.footer {
+  text-align: center;
+  font-size: 13px;
+  color: var(--zy-text-muted);
+}
+
+body.light .footer {
+  color: #666;
+}
 
 
 
