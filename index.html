@@ -29,7 +29,7 @@
             <a href="#calculator">Калькулятор</a>
             <a href="#about">О работе</a>
         </nav>
-        <button id="themeButton" class="theme-toggle" title="Сменить тему">🌙</button>
+        <button id="themeButton" title="Сменить тему">🌙</button>
     </header>
 
     <main class="page">
@@ -49,7 +49,7 @@
             <div id="result" class="result">0</div>
 
             <div class="buttons">
-                <!-- Дополнительные функции: корень, квадрат, обратное число, модуль -->
+                <!-- Дополнительные функции -->
                 <button id="btn_op_sqrt" class="fn">√x</button>
                 <button id="btn_op_sqr" class="fn">x²</button>
                 <button id="btn_op_inv" class="fn">1/x</button>
@@ -97,7 +97,7 @@
             <label for="style-select">Тема оформления</label>
             <select id="style-select">
                 <option value="dark" selected>Тёмная (Золотое Яблоко)</option>
-                <option value="light">Светлая</option>
+                <option value="beige">Светлая</option>
             </select>
         </div>
 
@@ -126,8 +126,7 @@
                     <div class="details-content">
                         <p>Четыре дополнительные кнопки: корень √x, квадрат x², обратное число 1/x, модуль |x|.</p>
                         <p>Собственная формула f(a, b) = (√(a² + b²) + |a − b|) / (1 + |a·b|).</p>
-                        <p>Длинные числа округляются до 10 значащих цифр и выводятся в одну строку; слишком большие и слишком малые числа дают 0.</p>
-                        <p>Деление на ноль, корень из отрицательного числа и 1/0 выдают Error.</p>
+                        <p>Деление на ноль, корень из отрицательного числа и 1/0 выдают Ошибка.</p>
                     </div>
                 </details>
             </div>
